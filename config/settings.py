@@ -1,6 +1,7 @@
 import os
 from datetime import timedelta
 from pathlib import Path
+
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -20,14 +21,19 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
-    'rest_framework',
+    "rest_framework",
     "rest_framework_simplejwt",
     "corsheaders",
     "users",
 ]
 
-CORS_ALLOWED_ORIGINS = [allowed_csrf.strip() for allowed_csrf in os.getenv("CORS_ALLOWED_ORIGINS").split(",")]
-CSRF_TRUSTED_ORIGINS = [trust_csrf.strip() for trust_csrf in os.getenv("CSRF_TRUSTED_ORIGINS").split(",")]
+CORS_ALLOWED_ORIGINS = [
+    allowed_csrf.strip()
+    for allowed_csrf in os.getenv("CORS_ALLOWED_ORIGINS").split(",")
+]
+CSRF_TRUSTED_ORIGINS = [
+    trust_csrf.strip() for trust_csrf in os.getenv("CSRF_TRUSTED_ORIGINS").split(",")
+]
 
 CORS_ALLOW_ALL_ORIGINS = False
 
@@ -92,7 +98,9 @@ AUTH_PASSWORD_VALIDATORS = [
 
 # Настройки REST
 REST_FRAMEWORK = {
-    "DEFAULT_AUTHENTICATION_CLASSES": ("rest_framework_simplejwt.authentication.JWTAuthentication",),
+    "DEFAULT_AUTHENTICATION_CLASSES": (
+        "rest_framework_simplejwt.authentication.JWTAuthentication",
+    ),
     "DEFAULT_PERMISSION_CLASSES": [
         "rest_framework.permissions.IsAuthenticated",
     ],

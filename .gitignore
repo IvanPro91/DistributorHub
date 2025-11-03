@@ -1,3 +1,4 @@
 .env
-.lock
+*.lock
 .idea
+migrations
