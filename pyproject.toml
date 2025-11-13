@@ -1,33 +1,31 @@
-[project]
+[tool.poetry]
 name = "distributorhub"
 version = "0.1.0"
 description = ""
-authors = [
-    {name = "Ivan",email = "ivan-don4encko@ya.ru"}
-]
+authors = ["Ivan <ivan-don4encko@ya.ru>"]
 readme = "README.md"
-requires-python = ">=3.13"
-dependencies = [
-]
 
+[tool.poetry.dependencies]
+python = "^3.14"
 
-[build-system]
-requires = ["poetry-core>=2.0.0,<3.0.0"]
-build-backend = "poetry.core.masonry.api"
 
 [tool.poetry.group.lint.dependencies]
-black = "^25.9.0"
+black = "^25.11.0"
 isort = "^7.0.0"
 flake8 = "^7.3.0"
 
 
 [tool.poetry.group.dev.dependencies]
-django = "^5.2.7"
-djangorestframework = "^3.16.1"
-python-dotenv = "^1.2.1"
-drf-yasg = "^1.21.11"
-django-cors-headers = "^4.9.0"
-djangorestframework-simplejwt = "^5.5.1"
-psycopg2-binary = "^2.9.11"
+django = "^5.2.8"
 pillow = "^12.0.0"
+psycopg2-binary = "^2.9.11"
+python-dotenv = "^1.2.1"
+djangorestframework = "^3.16.1"
+djangorestframework-simplejwt = "^5.5.1"
+django-cors-headers = "^4.9.0"
+drf-yasg = "^1.21.11"
+django-filter = "^25.2"
 
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
